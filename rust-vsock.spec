@@ -61,9 +61,11 @@ use the "default" feature of the "%{crate}" crate.
 
 %if %{with check}
 %check
-# The following tests are skipped because they require a VM to be running
-# to establish a vsock connection with a server.
-%cargo_test -- -- --skip test_stream_addresses --skip test_vsock
+# These tests test_get_local_cid and test_listener_local_addr are skipped because they
+# require a host with vsock kernel modules loaded. This is not available in the build environment.
+# The following tests test_stream_addresses test_vsock are skipped because they require a VM
+# to be running to establish a vsock connection with a server.
+%cargo_test -- -- --skip test_get_local_cid --skip test_listener_local_addr --skip test_stream_addresses --skip test_vsock
 %endif
 
 %changelog
